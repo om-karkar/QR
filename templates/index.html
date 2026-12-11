@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR - QR Code Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">▦ QR</div>
+        <div class="tagline">Simple QR Code Generator</div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h1>Create your <span>QR Code</span></h1>
+            <p>Paste a website URL, generate your QR code, and download it in seconds.</p>
+        </section>
+
+        <section class="panel">
+            <div class="form-area">
+                <h2>Generate QR Code</h2>
+                <p class="hint">Enter a complete website link below. For example: https://www.example.com</p>
+
+                <form method="POST" action="{{ url_for('home') }}">
+                    <label for="url">Website URL</label>
+                    <input
+                        type="url"
+                        id="url"
+                        name="url"
+                        placeholder="https://example.com"
+                        value="{{ entered_url }}"
+                        required
+                    >
+                    <button type="submit">Generate QR Code</button>
+                </form>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+            </div>
+
+            <div class="result">
+                {% if qr_image %}
+                    <img
+                        class="qr-image"
+                        src="data:image/png;base64,{{ qr_image }}"
+                        alt="Generated QR Code"
+                    >
+                    <p>Your QR code is ready!</p>
+
+                    <form method="POST" action="{{ url_for('download') }}">
+                        <input type="hidden" name="url" value="{{ entered_url }}">
+                        <button class="download-button" type="submit">↓ Download QR Code</button>
+                    </form>
+                {% else %}
+                    <div class="placeholder">▦</div>
+                    <h2>Your QR appears here</h2>
+                    <p>Paste a URL and click Generate QR Code.</p>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 QR Generator · Made with Python</footer>
+</body>
+</html>
